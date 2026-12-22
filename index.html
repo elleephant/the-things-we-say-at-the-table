@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="An interactive Filipino family reunion story about gender expectations, digital culture, consent, and the things we say at the table.">
+  <title>The Things We Say at the Table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bun" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink" aria-label="Back to welcome"><span class="brand-mark">TT</span><span>THE THINGS WE SAY<br><b>AT THE TABLE</b></span></a>
+    <div class="top-actions">
+      <span class="top-note">ISANG PAMILYANG KUWENTO</span>
+      <button class="utility" id="soundToggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span><span id="soundLabel">SOUND OFF</span></button>
+      <button class="utility" id="notesButton" type="button">PROJECT NOTES</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="introScreen" class="intro">
+      <div class="flags" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="dot"></span> LINGGO · FAMILY REUNION</p>
+        <h1>THE THINGS<br>WE SAY <em>AT THE TABLE.</em></h1>
+        <p class="intro-deck">May handaan. May videoke. May mga tanong na hindi mo naman hiniling.</p>
+        <p class="intro-small">A choose-your-own-adventure story about family, gender expectations, and what happens when the group chat gets involved.</p>
+        <button class="big-button" id="startButton" type="button">Pumasok sa reunion <span>→</span></button>
+        <div class="intro-meta"><span>FICTIONAL CHARACTERS</span><span>·</span><span>8–12 MINUTES</span><span>·</span><span>YOUR CHOICES SHAPE THE STORY</span></div>
+      </div>
+      <div class="party-art" aria-label="Illustration of a Filipino family reunion table">
+        <div class="party-sun"></div>
+        <div class="party-flags"><span>▲</span><span>▲</span><span>▲</span><span>▲</span><span>▲</span><span>▲</span></div>
+        <div class="party-window"><div class="window-pane"></div><div class="window-pane"></div></div>
+        <div class="party-fan">✺</div>
+        <div class="party-table">
+          <div class="dish lechon"><span></span><i></i></div>
+          <div class="dish pancit"><span></span></div>
+          <div class="dish shanghai"><span></span><i></i><i></i><i></i></div>
+          <div class="dish spaghetti"><span></span></div>
+          <div class="drink">SODA</div>
+        </div>
+        <div class="party-caption">KUHA KA PA. MARAMI PA 'YAN!</div>
+        <div class="party-chair chair-a"></div><div class="party-chair chair-b"></div>
+        <div class="party-videoke">♫ KARAOKE QUEEN ♫</div>
+      </div>
+      <div class="intro-sticker sticker-one">KAIN<br>MUNA!</div>
+      <div class="intro-sticker sticker-two">PAMILYANG<br>MAINGAY ❤️</div>
+    </section>
+
+    <section id="storyScreen" class="story hidden" aria-label="Interactive story">
+      <div class="scene-bar">
+        <div><span class="scene-label" id="sceneLabel">SCENE 00</span><strong id="scenePlace">SA MAY GATE</strong></div>
+        <div class="progress-wrap"><div class="progress-track"><div id="progressFill"></div></div><span id="progressText">01 / 10</span></div>
+        <button class="utility restart-top" id="restartButton" type="button" title="Restart story">↻ RESTART</button>
+      </div>
+      <div class="house-scene" id="houseScene">
+        <div class="scene-decor decor-left" aria-hidden="true"><span class="deco-plant">♣</span><span class="deco-frame">♡</span></div>
+        <div class="room-heading"><span id="roomTag">FRONT YARD</span><span class="room-time" id="sceneTime">SUNDAY · 3:42 PM</span></div>
+        <div class="room-illustration" id="roomIllustration" aria-hidden="true"></div>
+        <div class="scene-layout">
+          <div class="cast-column" id="castColumn"></div>
+          <article class="story-card">
+            <div class="story-card-top"><span class="live-pill"><i></i> SA LOOB NG BAHAY</span><span id="beatCount">MOMENT 01</span></div>
+            <div id="dialogueArea" aria-live="polite" aria-atomic="false"></div>
+            <div id="choiceArea" class="choice-area"></div>
+            <div class="story-bottom"><button class="text-button" id="prevButton" type="button">← Previous scene</button><span id="autoHint">Choose a response to continue</span><button class="text-button" id="replayButton" type="button">↻ Replay moment</button></div>
+          </article>
+        </div>
+        <div class="room-foot"><span>SA BAHAY NINA LOLA · FAMILY REUNION</span><span>INGAT SA PAG-UWI. MAG-CHAT KA.</span></div>
+      </div>
+    </section>
+
+    <section id="endingScreen" class="ending hidden" aria-live="polite">
+      <div class="ending-flags" aria-hidden="true">▲　▲　▲　▲　▲　▲　▲　▲　▲　▲</div>
+      <p class="eyebrow">THE REUNION IS OVER</p>
+      <h2 id="endingTitle">The whole story.</h2>
+      <div id="endingBody" class="ending-body"></div>
+      <blockquote>“We keep asking why these things happen online. Maybe we should also ask why they sound so familiar offline.”</blockquote>
+      <div class="voice-memo"><span class="voice-icon">♫</span><div><small>VOICE MEMO · TITA LORNA</small><p>“Wala namang masama sa pagsasabi ng totoo.”</p></div></div>
+      <p class="ending-last">The house is quiet. The sentence stays.</p>
+      <div class="ending-actions"><button class="big-button" id="restartEnding" type="button">Balik sa simula <span>↻</span></button><button class="utility" id="notesEnding" type="button">READ PROJECT NOTES</button></div>
+    </section>
+  </main>
+
+  <div class="bottom-doodle" aria-hidden="true">　KAIN PA　·　KUHA KA PA　·　PICTURE MUNA　·　</div>
+
+  <audio id="reunionAudio" src="reunion-score.mp3" preload="metadata" loop></audio>
+
+  <dialog id="notesDialog" class="notes-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close project notes">×</button></form>
+    <p class="eyebrow">MULTIMEDIA PROTOTYPE · MMS 111</p>
+    <h2>About this story</h2>
+    <div class="notes-content">
+      <h3>Concept description</h3>
+      <p>"Maganda ka sana kung pumayat ka lang." "Kailan ka mag-aasawa?" "Babae ka, dapat marunong ka sa gawaing bahay." These are the kinds of remarks that can easily come up during a Filipino family reunion. Sometimes, people laugh. Sometimes, someone changes the subject. And most of the time, everyone is expected to move on because that's just how relatives are. But have we ever stopped to think about what these seemingly ordinary comments actually say about the way we see women and men?</p>
+      <p><em>The Things We Say at the Table</em> is an interactive narrative that explores this through the experiences of Mika, a 21-year-old multimedia student attending a family reunion. As she deals with unsolicited advice, comments about her appearance and love life, and expectations about household responsibilities, players encounter situations that might feel a little too familiar. The relatives are not portrayed as entirely bad people. In fact, that's part of what makes these situations complicated. The same person who makes an uncomfortable remark might also be the one who saves you a plate of food or asks if you've eaten.</p>
+      <p>But the story doesn't end at the dinner table. When a video of Mika's reaction gets edited and posted online, a personal family interaction becomes something strangers can judge. Her reaction circulates without the context behind it, raising questions about consent, privacy, and how easily people participate in online harassment, even when they believe they are standing against discrimination.</p>
+      <p>Through interactive choices and multiple endings, players get to experience how different responses can lead to different consequences. There isn't always a satisfying comeback or an easy way out.</p>
+      <p>At its core, the project asks players to reconsider something we often overlook: <b>What if some of the things we criticize online are the same things we casually tolerate at home?</b></p>
+      <p class="word-count">Approximately 300 words · concept description</p>
+      <h3>References</h3>
+      <ol class="references">
+        <li>Cabbuag, S., &amp; Benitez, C. J. (2022). All hail, the baklang kanal!: Subversive frivolity in two Filipino influencers. <em>Plaridel, 19</em>(1), 55–89. https://doi.org/10.52518/2021-11cabben</li>
+        <li>Jalagat, J. R. J., &amp; Yapo, J. R. (2021). The language of hookups: A conversation and self-presentation analysis of Tinder chats. <em>Plaridel, 18</em>(2), 85–118. https://doi.org/10.52518/2021.18.2-01jalyap</li>
+        <li>Lumsden, K., & Morgan, H. (2017). Cyber-trolling as symbolic violence: Deconstructing gendered abuse online. In N. Lombard (Ed.), The Routledge handbook of gender and violence (pp. 121–132). <em>Routledge</em>. https://doi.org/10.4324/9781315612997-10</li>
+        <li>Wajcman, J., &amp; Young, E. (2023). Feminism confronts AI: The gender relations of digitalisation. In J. Browne, S. Cave, E. Drage, &amp; K. McInerney (Eds.), <em>Feminist AI</em>. Oxford University Press. https://doi.org/10.1093/oso/9780192889898.003.0004</li>
+        <li>zec53. (n.d.). <em>Tense Suspenseful Emotional Beautiful Dramatic Epic And Electronic</em> [Audio]. Pixabay. https://pixabay.com/users/zec53-16984292/</a></li>
+      </ol>
+      <h3>Prototype scope</h3>
+      <p>This is a mini-prototype: a playable narrative sequence demonstrating the concept, interaction model, visual direction, and audience experience. Characters and events are fictional; the cultural details are used as situated storytelling rather than claims about every Filipino family.</p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
